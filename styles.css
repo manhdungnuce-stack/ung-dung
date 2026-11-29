@@ -43,7 +43,6 @@ body {
   line-height: 1.6;
   background: var(--color-bg);
   color: var(--color-text);
-  transition: background-color .2s ease, color .2s ease;
 }
 
 .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 16px; }
@@ -182,8 +181,4 @@ input[type="file"] {
 @media (max-width: 640px) {
   .nav { display: none; }
   .hero { padding-top: 36px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body { transition: none; }
 }
