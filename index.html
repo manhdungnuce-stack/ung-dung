@@ -27,6 +27,7 @@
       </a>
       <nav class="nav" aria-label="Điều hướng chính">
         <a href="#tong-quan" aria-current="page">Tổng quan</a>
+        <a href="#tai-anh">Tải ảnh</a>
         <a href="#bang-mau">Bảng màu</a>
         <a href="#thanh-phan">Thành phần</a>
       </nav>
@@ -46,6 +47,27 @@
         <button class="btn btn-primary" type="button">Nút chính</button>
         <button class="btn btn-secondary" type="button">Nút phụ</button>
         <a class="link" href="#bang-mau">Xem bảng màu</a>
+      </div>
+    </section>
+
+    <section id="tai-anh">
+      <h2>Tải ảnh lên</h2>
+      <div class="card">
+        <p>Chọn một ảnh JPEG, PNG, GIF hoặc WebP. Ảnh sẽ được chuyển sang WebP, ảnh gốc vẫn được giữ lại.</p>
+        <form id="upload-form">
+          <label for="upload-input">Ảnh cần tải lên</label>
+          <input id="upload-input" name="image" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required>
+          <button id="upload-submit" class="btn btn-primary" type="submit">Tải lên</button>
+        </form>
+        <p id="upload-status" class="upload-status" role="status" aria-live="polite"></p>
+        <div id="upload-result" class="upload-result" hidden>
+          <img id="upload-preview" alt="Ảnh WebP vừa tải lên">
+          <dl class="upload-facts">
+            <div><dt>Ảnh gốc</dt><dd id="upload-original"></dd></div>
+            <div><dt>Bản WebP</dt><dd id="upload-webp"></dd></div>
+            <div><dt>Tiết kiệm</dt><dd id="upload-saving"></dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
@@ -84,5 +106,6 @@
   </footer>
 
   <script src="theme.js"></script>
+  <script src="upload.js"></script>
 </body>
 </html>

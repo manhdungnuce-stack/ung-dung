@@ -40,7 +40,12 @@ before(async () => {
     maxFileBytes: 200 * 1024,
     maxDimension: 100,
   };
-  const app = createApp({ config, storage: new LocalStorage(uploadDir), logger: silent });
+  const app = createApp({
+    config,
+    storage: new LocalStorage(uploadDir),
+    logger: silent,
+    frontendDir: path.resolve(import.meta.dirname, '..'),
+  });
   await new Promise((resolve) => {
     server = app.listen(0, resolve);
   });
@@ -162,5 +167,17 @@ test('Lỗi chuyển đổi vẫn giữ ảnh gốc và trả webp = null', asyn
   } finally {
     await new Promise((resolve) => srv.close(resolve));
     await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('Giao diện được phục vụ, mã nguồn thì không', async () => {
+  const home = await fetch(`${baseUrl}/`);
+  assert.equal(home.status, 200);
+  assert.match(await home.text(), /id="upload-form"/);
+  for (const file of ['styles.css', 'theme.js', 'upload.js']) {
+    assert.equal((await fetch(`${baseUrl}/${file}`)).status, 200, file);
+  }
+  for (const file of ['package.json', 'src/app.js', '.gitignore']) {
+    assert.equal((await fetch(`${baseUrl}/${file}`)).status, 404, file);
   }
 });

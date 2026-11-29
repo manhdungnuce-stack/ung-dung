@@ -1,6 +1,10 @@
 # ung-dung
 
-Dịch vụ tải ảnh lên, tự động chuyển sang WebP và giữ lại ảnh gốc.
+Ứng dụng web có chế độ sáng/tối và chức năng tải ảnh lên: ảnh được tự động
+chuyển sang WebP, ảnh gốc vẫn được giữ lại.
+
+- Giao diện: `index.html`, `styles.css`, `theme.js`, `upload.js` ở thư mục gốc.
+- Máy chủ: `src/` (Express), phục vụ giao diện và nhận ảnh tải lên.
 
 ## Chạy
 
@@ -11,7 +15,7 @@ npm install
 npm start
 ```
 
-Tải thử một ảnh:
+Mở http://localhost:3000 và dùng mục "Tải ảnh lên", hoặc gọi thẳng API:
 
 ```bash
 curl -F "image=@anh.jpg" http://localhost:3000/upload
@@ -39,6 +43,9 @@ Kết quả:
 5. Lưu WebP vào `uploads/webp/`.
 
 Mã lỗi: `400` thiếu file, `413` file quá lớn, `415` không phải ảnh được hỗ trợ.
+
+Giao diện phải được mở qua máy chủ này thì mới tải ảnh được; mở trực tiếp file
+`index.html` chỉ xem được phần giao diện.
 
 ## Cấu hình (biến môi trường)
 

@@ -150,6 +150,29 @@ input[type="text"] {
 }
 input::placeholder { color: var(--color-text-muted); opacity: 1; }
 
+/* ---------- Tải ảnh ---------- */
+input[type="file"] {
+  display: block; width: 100%; margin-bottom: 14px;
+  font: inherit; padding: 9px 12px;
+  color: var(--color-text); background: var(--color-bg);
+  border: 1px dashed var(--color-border); border-radius: 10px;
+}
+.btn:disabled { opacity: .6; cursor: progress; }
+.upload-status { margin: 14px 0 0; min-height: 1.6em; }
+.upload-status.is-error { color: var(--color-text); font-weight: 600; }
+.upload-status.is-error::before { content: "Lỗi: "; }
+.upload-result { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; margin-top: 8px; }
+.upload-result[hidden] { display: none; }
+.upload-result img {
+  max-width: min(100%, 320px); max-height: 320px; height: auto;
+  border-radius: 10px; border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.upload-facts { margin: 0; display: grid; gap: 10px; min-width: 200px; }
+.upload-facts dt { font-size: .85rem; color: var(--color-text-muted); }
+.upload-facts dd { margin: 0; font-weight: 600; }
+.upload-facts a { color: var(--color-primary); }
+
 .site-footer {
   margin-top: 64px; padding: 24px 0;
   border-top: 1px solid var(--color-border);

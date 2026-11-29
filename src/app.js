@@ -1,10 +1,21 @@
 import { randomUUID } from 'node:crypto';
+import path from 'node:path';
 import express from 'express';
 import multer from 'multer';
 import { convertToWebp, inspectImage, InvalidImageError } from './imageProcessor.js';
 
-export function createApp({ config, storage, logger = console }) {
+// Chỉ những file này của giao diện được phục vụ. Giao diện nằm ở thư mục gốc
+// của repo, nên không phục vụ cả thư mục để tránh lộ mã nguồn và cấu hình.
+const FRONTEND_FILES = ['index.html', 'styles.css', 'theme.js', 'upload.js'];
+
+export function createApp({ config, storage, logger = console, frontendDir = null }) {
   const app = express();
+
+  if (frontendDir) {
+    const send = (file) => (req, res) => res.sendFile(path.join(frontendDir, file));
+    app.get('/', send('index.html'));
+    for (const file of FRONTEND_FILES) app.get(`/${file}`, send(file));
+  }
 
   const upload = multer({
     storage: multer.memoryStorage(),
