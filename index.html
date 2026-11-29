@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ứng dụng</title>
+  <!-- Đặt chủ đề trước khi trang hiển thị để không bị nháy màu -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Ứng dụng
+      </a>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="#tong-quan" aria-current="page">Tổng quan</a>
+        <a href="#bang-mau">Bảng màu</a>
+        <a href="#thanh-phan">Thành phần</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <span class="theme-toggle-label">Chế độ tối</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tong-quan" class="hero">
+      <h1>Đổi màu ứng dụng chỉ bằng một nút bấm</h1>
+      <p class="lead">Dùng nút ở góc trên bên phải để chuyển giữa chế độ sáng và chế độ tối. Lựa chọn của bạn được ghi nhớ cho lần truy cập sau.</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button">Nút chính</button>
+        <button class="btn btn-secondary" type="button">Nút phụ</button>
+        <a class="link" href="#bang-mau">Xem bảng màu</a>
+      </div>
+    </section>
+
+    <section id="bang-mau">
+      <h2>Bảng màu hiện tại</h2>
+      <ul class="swatches">
+        <li><span class="swatch" style="background:var(--color-bg)"></span>Nền</li>
+        <li><span class="swatch" style="background:var(--color-surface)"></span>Bề mặt</li>
+        <li><span class="swatch" style="background:var(--color-primary)"></span>Màu chính</li>
+        <li><span class="swatch" style="background:var(--color-primary-soft)"></span>Màu chính nhạt</li>
+        <li><span class="swatch" style="background:var(--color-text)"></span>Chữ</li>
+        <li><span class="swatch" style="background:var(--color-text-muted)"></span>Chữ phụ</li>
+      </ul>
+    </section>
+
+    <section id="thanh-phan">
+      <h2>Thành phần mẫu</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Thẻ nội dung</h3>
+          <p>Thẻ dùng màu bề mặt và đường viền của chủ đề, nên tự đổi theo chế độ sáng hoặc tối.</p>
+          <span class="badge">Nhãn</span>
+        </article>
+        <article class="card">
+          <h3>Biểu mẫu</h3>
+          <label for="ten">Tên của bạn</label>
+          <input id="ten" type="text" placeholder="Nhập tên">
+          <button class="btn btn-primary" type="button">Gửi</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Ứng dụng mẫu có chế độ sáng và tối.</div>
+  </footer>
+
+  <script src="theme.js"></script>
+</body>
+</html>
